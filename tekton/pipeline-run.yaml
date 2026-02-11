@@ -1,0 +1,38 @@
+---
+apiVersion: tekton.dev/v1
+kind: PipelineRun
+metadata:
+  name: technova-weather-app-pipeline 
+  namespace: demo-project
+spec:
+  pipelineRef:
+    name: technova-weather-app
+  params:
+    - name: ARGOCD_SERVER
+      value: 
+    - name: ARGOCD_USERNAME
+      value: 
+    - name: ARGOCD_PASSWORD
+      value: 
+    - name: REPO_URL
+      value: "https://github.com/yajuvendrarawat/spring-booth-reactjs-app-2.git"
+    - name: DEST_NAMESPACE
+      value: demo-project
+    - name: DEST_SERVER
+      value: "https://kubernetes.default.svc"
+    - name: IMAGE_APP_PATH
+      value: "deploy/k8s/image"
+    - name: MAIN_APP_PATH
+      value: "deploy/k8s/app"
+  taskRunTemplate:
+    serviceAccountName: pipeline
+  workspaces:
+    - name: output
+      volumeClaimTemplate:
+        metadata:
+          name: git-clone-pvc
+        spec:
+          accessModes: ["ReadWriteOnce"]
+          resources:
+            requests:
+              storage: 1Gi
